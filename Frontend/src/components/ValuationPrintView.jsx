@@ -143,7 +143,7 @@ const ValuationPrintView = ({ data }) => {
             </div>
           </div>
 
-          <div className="mt-2 pt-1 pb-0.5">
+          <div className="mt-0 pt-0 pb-0">
             <div className="flex gap-3 mb-1.5">
               <div className="w-1/2">
                 <p className="text-[11px] font-bold mb-0.5">Chassis No</p>
