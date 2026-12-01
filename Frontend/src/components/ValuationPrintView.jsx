@@ -8,7 +8,7 @@ const ValuationPrintView = ({ data }) => {
     <div className="flex items-end mb-[1px] text-[11px]">
       <span className={`${labelWidth} shrink-0`}>{label}</span>
       <span className="mx-1">:</span>
-      <span className="border-b border-dotted border-black/15 flex-grow min-h-[14px] leading-tight font-bold">
+      <span className="border-b border-dotted border-black/40 flex-grow min-h-[14px] leading-tight font-bold">
         {value || ''}
       </span>
     </div>
@@ -22,12 +22,12 @@ const ValuationPrintView = ({ data }) => {
       </span>
       <span className="w-3 shrink-0 text-center">{showColon ? ':' : ''}</span>
       <span
-        className={`w-24 shrink-0 mr-3 min-h-[14px] leading-tight font-bold ${type !== undefined ? 'border-b border-dotted border-black/15' : ''
+        className={`w-24 shrink-0 mr-3 min-h-[14px] leading-tight font-bold ${type !== undefined ? 'border-b border-dotted border-black/40' : ''
           }`}
       >
         {type || ''}
       </span>
-      <span className="border-b border-dotted border-black/15 flex-grow min-h-[14px] leading-tight font-bold">
+      <span className="border-b border-dotted border-black/40 flex-grow min-h-[14px] leading-tight font-bold">
         {condition || ''}
       </span>
     </div>
@@ -143,7 +143,7 @@ const ValuationPrintView = ({ data }) => {
             </div>
           </div>
 
-          <div className="mt-auto pt-1 pb-0.5">
+          <div className="mt-2 pt-1 pb-0.5">
             <div className="flex gap-3 mb-1.5">
               <div className="w-1/2">
                 <p className="text-[11px] font-bold mb-0.5">Chassis No</p>
@@ -213,11 +213,11 @@ const ValuationPrintView = ({ data }) => {
             <TechRow label="5.8.1 Condition" condition={data.technical?.engine?.condition} />
             <div className="pl-2 flex text-[10px] items-end gap-1 mt-0.5">
               <span className="w-16">5.8.2 Status :</span>
-              <span className="border-b border-dotted border-black/15 flex-grow text-center font-bold">{data.technical?.engine?.status}</span>
+              <span className="border-b border-dotted border-black/40 flex-grow text-center font-bold">{data.technical?.engine?.status}</span>
               <span>Overhaul:</span>
-              <span className="border-b border-dotted border-black/15 w-12 text-center font-bold">{data.technical?.engine?.overhaulDoneOn}</span>
+              <span className="border-b border-dotted border-black/40 w-12 text-center font-bold">{data.technical?.engine?.overhaulDoneOn}</span>
               <span>Replaced:</span>
-              <span className="border-b border-dotted border-black/15 w-12 text-center font-bold">{data.technical?.engine?.replacedOn}</span>
+              <span className="border-b border-dotted border-black/40 w-12 text-center font-bold">{data.technical?.engine?.replacedOn}</span>
             </div>
 
             <h5 className="font-bold mt-1">5.9 Tyres</h5>
@@ -225,9 +225,9 @@ const ValuationPrintView = ({ data }) => {
               <span>Size</span><span>Wheels</span><span className="mr-8">Normal</span>
             </div>
             <div className="pl-2">
-              <div className="flex justify-between pr-8"><DottedRow label="5.9.1 Front" value={data.technical?.tyres?.front?.size} labelWidth="w-16" /><span className="border-b border-dotted border-black/15 w-10 text-center font-bold">{data.technical?.tyres?.front?.conditionPercent}</span></div>
-              <div className="flex justify-between pr-8"><DottedRow label="5.9.2 Rear" value={data.technical?.tyres?.rear?.size} labelWidth="w-16" /><span className="border-b border-dotted border-black/15 w-10 text-center font-bold">{data.technical?.tyres?.rear?.conditionPercent}</span></div>
-              <div className="flex justify-between pr-8"><DottedRow label="5.9.3 Spare" value={data.technical?.tyres?.spare?.size} labelWidth="w-16" /><span className="border-b border-dotted border-black/15 w-10 text-center font-bold">{data.technical?.tyres?.spare?.conditionPercent}</span></div>
+              <div className="flex justify-between pr-8"><DottedRow label="5.9.1 Front" value={data.technical?.tyres?.front?.size} labelWidth="w-16" /><span className="border-b border-dotted border-black/40 w-10 text-center font-bold">{data.technical?.tyres?.front?.conditionPercent}</span></div>
+              <div className="flex justify-between pr-8"><DottedRow label="5.9.2 Rear" value={data.technical?.tyres?.rear?.size} labelWidth="w-16" /><span className="border-b border-dotted border-black/40 w-10 text-center font-bold">{data.technical?.tyres?.rear?.conditionPercent}</span></div>
+              <div className="flex justify-between pr-8"><DottedRow label="5.9.3 Spare" value={data.technical?.tyres?.spare?.size} labelWidth="w-16" /><span className="border-b border-dotted border-black/40 w-10 text-center font-bold">{data.technical?.tyres?.spare?.conditionPercent}</span></div>
             </div>
           </div>
 
@@ -243,8 +243,8 @@ const ValuationPrintView = ({ data }) => {
             </div>
 
             <div className="border border-black p-1.5 mt-4 w-56 ml-auto bg-gray-50/50">
-              <div className="flex font-bold"><span className="w-20">Reg No</span><span className="flex-grow border-b border-dotted border-black/15 px-1">{data.identification?.registrationNo}</span></div>
-              <div className="flex font-bold mt-1"><span className="w-20">Chassis No</span><span className="flex-grow border-b border-dotted border-black/15 px-1">{data.identification?.chassisNo}</span></div>
+              <div className="flex font-bold"><span className="w-20">Reg No</span><span className="flex-grow border-b border-dotted border-black/40 px-1">{data.identification?.registrationNo}</span></div>
+              <div className="flex font-bold mt-1"><span className="w-20">Chassis No</span><span className="flex-grow border-b border-dotted border-black/40 px-1">{data.identification?.chassisNo}</span></div>
             </div>
           </div>
         </div>
@@ -298,7 +298,7 @@ const ValuationPrintView = ({ data }) => {
           </div>
         </div>
 
-        <div className="mt-auto pt-1 text-[11px]">
+        <div className="mt-1 pt-0 text-[11px]">
           <h5 className="font-bold">6.0 Declaration by supplier</h5>
           <p className="pl-2 mb-1 leading-tight">I hereby declare and affirm that I am the current owner of the vehicle details indicated in the section 1.0 that the information given concerning it is correct to the best of my knowledge.</p>
 
@@ -308,8 +308,8 @@ const ValuationPrintView = ({ data }) => {
           </div>
 
           <div className="font-bold space-y-1 mb-0.5 bg-gray-200 p-1.5 border">
-            <div className="flex items-end"><span className="w-36 shrink-0">7.0 Market Value : Rs.</span><span className="w-24 text-right pr-2 border-b border-dotted border-black/15">{data.evaluationTab2?.marketValue?.toLocaleString('en-US', { minimumFractionDigits: 2 })}</span><span className="ml-2 uppercase border-b border-dotted border-black/15 flex-grow">{data.evaluationTab2?.marketValueWords}</span></div>
-            <div className="flex items-end"><span className="w-36 shrink-0">8.0 Forced Value : Rs.</span><span className="w-24 text-right pr-2 border-b border-dotted border-black/15">{data.evaluationTab2?.forcedSaleValue?.toLocaleString('en-US', { minimumFractionDigits: 2 })}</span><span className="ml-2 uppercase border-b border-dotted border-black/15 flex-grow">{data.evaluationTab2?.forcedSaleValueWords}</span></div>
+            <div className="flex items-end"><span className="w-36 shrink-0">7.0 Market Value : Rs.</span><span className="w-24 text-right pr-2 border-b border-dotted border-black/40">{data.evaluationTab2?.marketValue?.toLocaleString('en-US', { minimumFractionDigits: 2 })}</span><span className="ml-2 uppercase border-b border-dotted border-black/40 flex-grow">{data.evaluationTab2?.marketValueWords}</span></div>
+            <div className="flex items-end"><span className="w-36 shrink-0">8.0 Forced Value : Rs.</span><span className="w-24 text-right pr-2 border-b border-dotted border-black/40">{data.evaluationTab2?.forcedSaleValue?.toLocaleString('en-US', { minimumFractionDigits: 2 })}</span><span className="ml-2 uppercase border-b border-dotted border-black/40 flex-grow">{data.evaluationTab2?.forcedSaleValueWords}</span></div>
           </div>
           <p className="text-center italic mb-2 text-[10px]">(The above prices inclusive of VAT)</p>
 
