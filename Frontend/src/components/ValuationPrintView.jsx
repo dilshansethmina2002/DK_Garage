@@ -5,11 +5,30 @@ const ValuationPrintView = ({ data }) => {
   if (!data) return null;
 
   const DottedRow = ({ label, value, labelWidth = "w-40" }) => (
-    <div className="flex items-end mb-[2px] text-[10px]">
+    <div className="flex items-end mb-[1px] text-[11px]">
       <span className={`${labelWidth} shrink-0`}>{label}</span>
       <span className="mx-1">:</span>
-      <span className="border-b border-dotted border-black flex-grow min-h-[14px] leading-tight font-bold">
+      <span className="border-b border-dotted border-black/15 flex-grow min-h-[14px] leading-tight font-bold">
         {value || ''}
+      </span>
+    </div>
+  );
+
+  // Aligned 3-column row for Section 5.0 so conditions (Good/Fair) line up on the right
+  const TechRow = ({ label, type, condition, indent = true, boldLabel = false, showColon = true }) => (
+    <div className="flex items-end mb-[1px] text-[11px]">
+      <span className={`w-36 shrink-0 ${indent ? 'pl-2' : ''} ${boldLabel ? 'font-bold' : ''}`}>
+        {label}
+      </span>
+      <span className="w-3 shrink-0 text-center">{showColon ? ':' : ''}</span>
+      <span
+        className={`w-24 shrink-0 mr-3 min-h-[14px] leading-tight font-bold ${type !== undefined ? 'border-b border-dotted border-black/15' : ''
+          }`}
+      >
+        {type || ''}
+      </span>
+      <span className="border-b border-dotted border-black/15 flex-grow min-h-[14px] leading-tight font-bold">
+        {condition || ''}
       </span>
     </div>
   );
@@ -39,21 +58,21 @@ const ValuationPrintView = ({ data }) => {
         />
 
         {/* Foreground Content Wrapper (z-10 keeps it above the background) */}
-        <div className="px-8 pb-4 relative z-10 flex flex-col h-full" style={{ paddingTop: '58mm' }}>
+        <div className="px-6 pb-2 relative z-10 flex flex-col h-full" style={{ paddingTop: '56mm' }}>
 
-          <h3 className="text-center text-[12px] font-bold underline mb-3">VEHICLE INSPECTION AND VALUATION REPORT</h3>
+          <h3 className="text-center text-[13px] font-bold underline mb-1.5">VEHICLE INSPECTION AND VALUATION REPORT</h3>
 
           {/* Meta Details */}
-          <div className="flex justify-between text-[10px] font-bold mb-3 px-2">
+          <div className="flex justify-between text-[11px] font-bold mb-1.5 px-1">
             <div className="flex gap-2"><span className="w-16">Serial No</span><span>: {data.serialNo}</span></div>
             <div className="flex gap-2"><span className="w-16">Report No</span><span>: {data.reportNo}</span></div>
             <div className="flex gap-2"><span className="w-10">Date</span><span>: {new Date(data.inspectionDate).toLocaleDateString()}</span></div>
           </div>
 
-          <div className="space-y-0.5 mb-3">
+          <div className="mb-1.5">
             <DottedRow label="Contact person" value={data.contactPerson} labelWidth="w-32" />
             <DottedRow label="Opinion Provided to" value={data.opinionProvidedTo} labelWidth="w-32" />
-            <div className="flex justify-between pl-6 mt-1">
+            <div className="flex justify-between pl-6 mt-0.5">
               <div className="w-1/2"><DottedRow label="a Date and time of inspection" value={`${new Date(data.inspectionDate).toLocaleDateString()} ${data.inspectionTime}`} labelWidth="w-44" /></div>
             </div>
             <div className="flex justify-between pl-6">
@@ -62,10 +81,10 @@ const ValuationPrintView = ({ data }) => {
           </div>
 
           {/* 1.0 Vehicle Identification */}
-          <h4 className="text-[11px] font-bold mb-1.5 uppercase">1.0 VEHICLE IDENTIFICATION DETAILS</h4>
-          <div className="grid grid-cols-2 gap-x-6 text-[10px]">
+          <h4 className="text-[12px] font-bold mb-1 uppercase">1.0 VEHICLE IDENTIFICATION DETAILS</h4>
+          <div className="grid grid-cols-2 gap-x-4 text-[11px]">
             <div>
-              <p className="font-bold underline text-center mb-1">As per Inspection</p>
+              <p className="font-bold underline text-center mb-0.5">As per Inspection</p>
               <DottedRow label="1.1 Registration No" value={data.identification?.registrationNo} />
               <DottedRow label="1.2 Make" value={data.identification?.make} />
               <DottedRow label="1.3 Model" value={data.identification?.model} />
@@ -86,11 +105,11 @@ const ValuationPrintView = ({ data }) => {
               <DottedRow label="1.29 Extra options" value={data.identification?.extraOptions} />
             </div>
             <div>
-              <p className="font-bold underline text-center mb-1">As per Inspection</p>
+              <p className="font-bold underline text-center mb-0.5">As per Inspection</p>
               <DottedRow label="1.15 Type of fuel" value={data.identification?.typeOfFuel} />
               <DottedRow label="1.16 If converted date & type" value={data.convertedDateType} />
               <DottedRow label="1.17 Switch key no" value={data.identification?.switchKeyNo} />
-              <div className="h-3"></div>
+              <div className="h-2"></div>
               <DottedRow label="1.18 Meter reading" value={data.identification?.meterReading} />
               <DottedRow label="1.19 Date of import" value={data.identification?.dateOfImport} />
               <DottedRow label="1.20 Date of clearing" value={data.identification?.dateOfClearing} />
@@ -102,7 +121,7 @@ const ValuationPrintView = ({ data }) => {
             </div>
           </div>
 
-          <div className="mt-2 text-[10px] space-y-0.5">
+          <div className="mt-1 text-[11px]">
             <div className="flex gap-2">
               <div className="w-1/2"><DottedRow label="1.30 Compliance of above (1.0-1.25) with CR" value={data.identification?.complianceWithCR} labelWidth="w-56" /></div>
               <div className="w-1/2"><DottedRow label="If No - Comments" value={data.identification?.complianceComments} labelWidth="w-24" /></div>
@@ -116,7 +135,7 @@ const ValuationPrintView = ({ data }) => {
               <div className="w-1/2"><DottedRow label="3.0 Impact on Gov Policies" value={data.evaluationTab2?.impactOnGovPolicies} labelWidth="w-40" /></div>
             </div>
 
-            <div className="flex gap-4 mt-1.5 font-bold">
+            <div className="flex gap-4 mt-1 font-bold">
               <span className="w-32">4.0 Availability of spares</span>
               <span>Body Parts : {data.evaluationTab2?.availabilityOfSpares?.bodyParts}</span>
               <span className="ml-2">Engine Parts : {data.evaluationTab2?.availabilityOfSpares?.engineParts}</span>
@@ -124,35 +143,35 @@ const ValuationPrintView = ({ data }) => {
             </div>
           </div>
 
-          <div className="mt-auto pt-2 pb-2">
-            <div className="flex gap-4 mb-3">
+          <div className="mt-auto pt-1 pb-0.5">
+            <div className="flex gap-3 mb-1.5">
               <div className="w-1/2">
-                <p className="text-[10px] font-bold mb-0.5">Chassis No</p>
-                <div className="w-full h-[20mm] border-[1.5px] border-gray-300 bg-white flex items-center justify-center overflow-hidden p-0.5">
+                <p className="text-[11px] font-bold mb-0.5">Chassis No</p>
+                <div className="w-full h-[12mm] border-[1.5px] border-gray-300 bg-white overflow-hidden">
                   {data.photos?.chassisNoPhoto ? (
-                    <img src={data.photos.chassisNoPhoto} className="max-w-full max-h-full object-contain" alt="Chassis No" />
+                    <img src={data.photos.chassisNoPhoto} className="w-full h-full object-cover" alt="Chassis No" />
                   ) : null}
                 </div>
               </div>
               <div className="w-1/2">
-                <p className="text-[10px] font-bold mb-0.5">Engine No</p>
-                <div className="w-full h-[20mm] border-[1.5px] border-gray-300 bg-white flex items-center justify-center overflow-hidden p-0.5">
+                <p className="text-[11px] font-bold mb-0.5">Engine No</p>
+                <div className="w-full h-[12mm] border-[1.5px] border-gray-300 bg-white overflow-hidden">
                   {data.photos?.engineNoPhoto ? (
-                    <img src={data.photos.engineNoPhoto} className="max-w-full max-h-full object-contain" alt="Engine No" />
+                    <img src={data.photos.engineNoPhoto} className="w-full h-full object-cover" alt="Engine No" />
                   ) : null}
                 </div>
               </div>
             </div>
 
-            <div className="flex gap-4">
-              <div className="w-1/2 h-[45mm] border-[1.5px] border-gray-300 bg-white flex items-center justify-center overflow-hidden p-0.5">
+            <div className="flex gap-3">
+              <div className="w-1/2 h-[64mm] border-[1.5px] border-gray-300 bg-white overflow-hidden">
                 {data.photos?.vehiclePhotos?.[0] ? (
-                  <img src={data.photos.vehiclePhotos[0]} className="max-w-full max-h-full object-contain" alt="Vehicle Front" />
+                  <img src={data.photos.vehiclePhotos[0]} className="w-full h-full object-cover" alt="Vehicle Front" />
                 ) : null}
               </div>
-              <div className="w-1/2 h-[45mm] border-[1.5px] border-gray-300 bg-white flex items-center justify-center overflow-hidden p-0.5">
+              <div className="w-1/2 h-[64mm] border-[1.5px] border-gray-300 bg-white overflow-hidden">
                 {data.photos?.vehiclePhotos?.[1] ? (
-                  <img src={data.photos.vehiclePhotos[1]} className="max-w-full max-h-full object-contain" alt="Vehicle Rear" />
+                  <img src={data.photos.vehiclePhotos[1]} className="w-full h-full object-cover" alt="Vehicle Rear" />
                 ) : null}
               </div>
             </div>
@@ -162,74 +181,59 @@ const ValuationPrintView = ({ data }) => {
 
       {/* ======================= PAGE 2 ======================= */}
       <div
-        className="relative flex flex-col bg-white box-border overflow-hidden px-8 pt-6 pb-4 print:page-break-after-always"
+        className="relative flex flex-col bg-white box-border overflow-hidden px-6 pt-4 pb-3 print:page-break-after-always"
         style={{ width: '210mm', height: '297mm', margin: '0 auto' }}
       >
-        <h4 className="text-[11px] font-bold mb-2 uppercase">5.0 TECHNICAL EVALUATION</h4>
+        <h4 className="text-[12px] font-bold mb-1 uppercase">5.0 TECHNICAL EVALUATION</h4>
 
-        <div className="grid grid-cols-2 gap-x-8 text-[10px] pl-2">
+        <div className="grid grid-cols-2 gap-x-6 text-[11px] pl-1">
           <div>
             <h5 className="font-bold">5.1 Transmission</h5>
-            <div className="pl-3">
-              <div className="flex"><div className="w-1/2"><DottedRow label="5.1.1 Gear box" value={data.technical?.transmission?.gearBoxType} labelWidth="w-24" /></div><div className="w-1/2 pl-1"><DottedRow label="" value={data.technical?.transmission?.gearBoxCondition} labelWidth="w-0" /></div></div>
-              <div className="flex"><div className="w-1/2"><DottedRow label="5.1.2 Clutch" value={data.technical?.transmission?.clutchType} labelWidth="w-24" /></div><div className="w-1/2 pl-1"><DottedRow label="" value={data.technical?.transmission?.clutchCondition} labelWidth="w-0" /></div></div>
-              <DottedRow label="5.1.3 Shafting" value={data.technical?.transmission?.shafting} labelWidth="w-24" />
-              <DottedRow label="5.1.4 Differential" value={data.technical?.transmission?.differential} labelWidth="w-24" />
-              <DottedRow label="5.1.5 Gear selection" value={data.technical?.transmission?.gearSelection} labelWidth="w-24" />
+            <TechRow label="5.1.1 Gear box" type={data.technical?.transmission?.gearBoxType} condition={data.technical?.transmission?.gearBoxCondition} />
+            <TechRow label="5.1.2 Clutch" type={data.technical?.transmission?.clutchType} condition={data.technical?.transmission?.clutchCondition} />
+            <TechRow label="5.1.3 Shafting" condition={data.technical?.transmission?.shafting} />
+            <TechRow label="5.1.4 Differential" condition={data.technical?.transmission?.differential} />
+            <TechRow label="5.1.5 Gear selection" condition={data.technical?.transmission?.gearSelection} />
+
+            <h5 className="font-bold mt-1">5.2 Suspension</h5>
+            <TechRow label="5.2.1 Front" condition={data.technical?.suspension?.front} />
+            <TechRow label="5.2.2 Rear" condition={data.technical?.suspension?.rear} />
+
+            <h5 className="font-bold mt-1">5.3 Brakes</h5>
+            <TechRow label="5.3.1 Foot Brakes" type={data.technical?.brakes?.footBrakesType} condition={data.technical?.brakes?.footBrakesCondition} />
+            <TechRow label="5.3.2 Parking Brakes" condition={data.technical?.brakes?.parkingBrakes} showColon={false} />
+
+            <div className="mt-1">
+              <TechRow label="5.4 Steering" type={data.technical?.steering?.type} condition={data.technical?.steering?.condition} indent={false} boldLabel />
+              <TechRow label="5.5 Chassis Condition" condition={data.technical?.chassisCondition} indent={false} boldLabel showColon={false} />
+              <TechRow label="5.6 Body Condition" condition={data.technical?.bodyCondition} indent={false} boldLabel showColon={false} />
             </div>
 
-            <h5 className="font-bold mt-2">5.2 Suspension</h5>
-            <div className="pl-3">
-              <DottedRow label="5.2.1 Front" value={data.technical?.suspension?.front} labelWidth="w-24" />
-              <DottedRow label="5.2.2 Rear" value={data.technical?.suspension?.rear} labelWidth="w-24" />
+            <h5 className="font-bold mt-1">5.8 Engine</h5>
+            <TechRow label="5.8.1 Condition" condition={data.technical?.engine?.condition} />
+            <div className="pl-2 flex text-[10px] items-end gap-1 mt-0.5">
+              <span className="w-16">5.8.2 Status :</span>
+              <span className="border-b border-dotted border-black/15 flex-grow text-center font-bold">{data.technical?.engine?.status}</span>
+              <span>Overhaul:</span>
+              <span className="border-b border-dotted border-black/15 w-12 text-center font-bold">{data.technical?.engine?.overhaulDoneOn}</span>
+              <span>Replaced:</span>
+              <span className="border-b border-dotted border-black/15 w-12 text-center font-bold">{data.technical?.engine?.replacedOn}</span>
             </div>
 
-            <h5 className="font-bold mt-2">5.3 Brakes</h5>
-            <div className="pl-3 flex">
-              <div className="w-1/2"><DottedRow label="5.3.1 Foot Brakes" value={data.technical?.brakes?.footBrakesType} labelWidth="w-28" /></div>
-              <div className="w-1/2 pl-1"><DottedRow label="" value={data.technical?.brakes?.footBrakesCondition} labelWidth="w-0" /></div>
-            </div>
-            <div className="pl-3">
-              <DottedRow label="5.3.2 Parking Brakes" value={data.technical?.brakes?.parkingBrakes} labelWidth="w-28" />
-            </div>
-
-            <div className="mt-2 flex pl-1">
-              <div className="w-1/2"><DottedRow label={<span className="font-bold">5.4 Steering</span>} value={data.technical?.steering?.type} labelWidth="w-28" /></div>
-              <div className="w-1/2 pl-1"><DottedRow label="" value={data.technical?.steering?.condition} labelWidth="w-0" /></div>
-            </div>
-
-            <div className="pl-1">
-              <DottedRow label={<span className="font-bold">5.5 Chassis Condition</span>} value={data.technical?.chassisCondition} labelWidth="w-32" />
-              <DottedRow label={<span className="font-bold">5.6 Body Condition</span>} value={data.technical?.bodyCondition} labelWidth="w-32" />
-            </div>
-
-            <h5 className="font-bold mt-2">5.8 Engine</h5>
-            <div className="pl-3">
-              <DottedRow label="5.8.1 Condition" value={data.technical?.engine?.condition} labelWidth="w-28" />
-              <div className="flex text-[9px] items-end gap-1 mt-1">
-                <span className="w-16">5.8.2 Status :</span>
-                <span className="border-b border-dotted border-black flex-grow text-center font-bold">{data.technical?.engine?.status}</span>
-                <span>Overhaul:</span>
-                <span className="border-b border-dotted border-black w-12 text-center font-bold">{data.technical?.engine?.overhaulDoneOn}</span>
-                <span>Replaced:</span>
-                <span className="border-b border-dotted border-black w-12 text-center font-bold">{data.technical?.engine?.replacedOn}</span>
-              </div>
-            </div>
-
-            <h5 className="font-bold mt-2">5.9 Tyres</h5>
-            <div className="pl-7 flex font-bold justify-between text-[9px] mb-0.5">
+            <h5 className="font-bold mt-1">5.9 Tyres</h5>
+            <div className="pl-6 flex font-bold justify-between text-[10px] mb-0.5">
               <span>Size</span><span>Wheels</span><span className="mr-8">Normal</span>
             </div>
-            <div className="pl-3">
-              <div className="flex justify-between pr-8"><DottedRow label="5.9.1 Front" value={data.technical?.tyres?.front?.size} labelWidth="w-16" /><span className="border-b border-dotted border-black w-10 text-center font-bold">{data.technical?.tyres?.front?.conditionPercent}</span></div>
-              <div className="flex justify-between pr-8"><DottedRow label="5.9.2 Rear" value={data.technical?.tyres?.rear?.size} labelWidth="w-16" /><span className="border-b border-dotted border-black w-10 text-center font-bold">{data.technical?.tyres?.rear?.conditionPercent}</span></div>
-              <div className="flex justify-between pr-8"><DottedRow label="5.9.3 Spare" value={data.technical?.tyres?.spare?.size} labelWidth="w-16" /><span className="border-b border-dotted border-black w-10 text-center font-bold">{data.technical?.tyres?.spare?.conditionPercent}</span></div>
+            <div className="pl-2">
+              <div className="flex justify-between pr-8"><DottedRow label="5.9.1 Front" value={data.technical?.tyres?.front?.size} labelWidth="w-16" /><span className="border-b border-dotted border-black/15 w-10 text-center font-bold">{data.technical?.tyres?.front?.conditionPercent}</span></div>
+              <div className="flex justify-between pr-8"><DottedRow label="5.9.2 Rear" value={data.technical?.tyres?.rear?.size} labelWidth="w-16" /><span className="border-b border-dotted border-black/15 w-10 text-center font-bold">{data.technical?.tyres?.rear?.conditionPercent}</span></div>
+              <div className="flex justify-between pr-8"><DottedRow label="5.9.3 Spare" value={data.technical?.tyres?.spare?.size} labelWidth="w-16" /><span className="border-b border-dotted border-black/15 w-10 text-center font-bold">{data.technical?.tyres?.spare?.conditionPercent}</span></div>
             </div>
           </div>
 
           <div>
             <h5 className="font-bold">4.7 Electrical System</h5>
-            <div className="pl-3">
+            <div className="pl-2">
               <DottedRow label="5.7.1 S/Starter" value={data.technical?.electricalSystem?.starter} labelWidth="w-28" />
               <DottedRow label="5.7.2 Wipers" value={data.technical?.electricalSystem?.wipers} labelWidth="w-28" />
               <DottedRow label="5.7.3 Horn" value={data.technical?.electricalSystem?.horn} labelWidth="w-28" />
@@ -238,16 +242,16 @@ const ValuationPrintView = ({ data }) => {
               <DottedRow label="5.7.6 Alternator" value={data.technical?.electricalSystem?.alternator} labelWidth="w-28" />
             </div>
 
-            <div className="border border-black p-2 mt-6 w-56 ml-auto bg-gray-50/50">
-              <div className="flex font-bold"><span className="w-20">Reg No</span><span className="flex-grow border-b border-dotted border-black px-1">{data.identification?.registrationNo}</span></div>
-              <div className="flex font-bold mt-1.5"><span className="w-20">Chassis No</span><span className="flex-grow border-b border-dotted border-black px-1">{data.identification?.chassisNo}</span></div>
+            <div className="border border-black p-1.5 mt-4 w-56 ml-auto bg-gray-50/50">
+              <div className="flex font-bold"><span className="w-20">Reg No</span><span className="flex-grow border-b border-dotted border-black/15 px-1">{data.identification?.registrationNo}</span></div>
+              <div className="flex font-bold mt-1"><span className="w-20">Chassis No</span><span className="flex-grow border-b border-dotted border-black/15 px-1">{data.identification?.chassisNo}</span></div>
             </div>
           </div>
         </div>
 
-        <div className="text-[10px] pl-2 mt-2">
+        <div className="text-[11px] pl-1 mt-1">
           <h5 className="font-bold">5.10 Major Repairs</h5>
-          <div className="pl-3 space-y-0.5">
+          <div className="pl-2">
             <DottedRow label="5.10.1 Needed within a year" value={data.evaluationTab2?.majorRepairs?.neededWithinYear} labelWidth="w-44" />
             <DottedRow label="5.10.2 Body parts replaced" value={data.evaluationTab2?.majorRepairs?.bodyPartsReplaced} labelWidth="w-44" />
             <DottedRow label="5.10.3 Accidents" value={data.evaluationTab2?.majorRepairs?.accidents} labelWidth="w-44" />
@@ -255,11 +259,11 @@ const ValuationPrintView = ({ data }) => {
             <DottedRow label="5.10.5 Comments" value={data.evaluationTab2?.majorRepairs?.comments} labelWidth="w-44" />
           </div>
 
-          <div className="mt-1.5"><DottedRow label={<span className="font-bold">5.11 Compliance with environment regulations</span>} value={data.evaluationTab2?.complianceWithEnvRegulations} labelWidth="w-64" /></div>
-          <div className="pl-3"><DottedRow label="Comments" value={data.evaluationTab2?.comments} labelWidth="w-44" /></div>
+          <div className="mt-1"><DottedRow label={<span className="font-bold">5.11 Compliance with environment regulations</span>} value={data.evaluationTab2?.complianceWithEnvRegulations} labelWidth="w-64" /></div>
+          <div className="pl-2"><DottedRow label="Comments" value={data.evaluationTab2?.comments} labelWidth="w-44" /></div>
 
-          <h5 className="font-bold mt-2">5.12 Maintenance</h5>
-          <div className="pl-3 flex">
+          <h5 className="font-bold mt-1">5.12 Maintenance</h5>
+          <div className="pl-2 flex">
             <div className="w-1/2">
               <DottedRow label="5.12.1 Mechanical" value="" labelWidth="w-32" />
               <DottedRow label="5.12.2 Body" value="" labelWidth="w-32" />
@@ -272,15 +276,15 @@ const ValuationPrintView = ({ data }) => {
             </div>
           </div>
 
-          <h5 className="font-bold mt-2">5.13 Options</h5>
-          <div className="pl-3 space-y-0.5">
+          <h5 className="font-bold mt-1">5.13 Options</h5>
+          <div className="pl-2">
             <DottedRow label="5.13.1 P.Shutters" value={data.technical?.options?.powerShutters} labelWidth="w-48" />
             <DottedRow label="5.13.2 P.Mirrors" value={data.technical?.options?.powerMirrors} labelWidth="w-48" />
             <DottedRow label="5.13.3 Air conditioner (S/D/C)" value={data.technical?.options?.airConditioner} labelWidth="w-48" />
             <DottedRow label="5.13.4 Special features" value={data.technical?.specialFeatures} labelWidth="w-48" />
           </div>
 
-          <div className="grid grid-cols-2 gap-8 mt-2 pl-1">
+          <div className="grid grid-cols-2 gap-6 mt-1 pl-1">
             <div>
               <DottedRow label={<span className="font-bold">5.14 Doors</span>} value={data.evaluationTab2?.doors} labelWidth="w-20" />
               <DottedRow label={<span className="font-bold">5.15 Roof Type</span>} value={data.evaluationTab2?.roofType} labelWidth="w-20" />
@@ -294,26 +298,26 @@ const ValuationPrintView = ({ data }) => {
           </div>
         </div>
 
-        <div className="mt-auto pt-2 text-[10px]">
+        <div className="mt-auto pt-1 text-[11px]">
           <h5 className="font-bold">6.0 Declaration by supplier</h5>
-          <p className="pl-3 mb-2 leading-tight">I hereby declare and affirm that I am the current owner of the vehicle details indicated in the section 1.0 that the information given concerning it is correct to the best of my knowledge.</p>
+          <p className="pl-2 mb-1 leading-tight">I hereby declare and affirm that I am the current owner of the vehicle details indicated in the section 1.0 that the information given concerning it is correct to the best of my knowledge.</p>
 
-          <div className="flex justify-between pl-3 mb-3">
+          <div className="flex justify-between pl-2 mb-1.5">
             <div className="w-48"><DottedRow label="Date" value="" labelWidth="w-10" /></div>
             <div className="w-56"><DottedRow label="Vendor" value="" labelWidth="w-12" /></div>
           </div>
 
-          <div className="font-bold space-y-1.5 mb-1 bg-gray-200 p-2 border">
-            <div className="flex items-end"><span className="w-36 shrink-0">7.0 Market Value : Rs.</span><span className="w-24 text-right pr-2 border-b border-dotted border-black">{data.evaluationTab2?.marketValue?.toLocaleString('en-US', { minimumFractionDigits: 2 })}</span><span className="ml-2 uppercase border-b border-dotted border-black flex-grow">{data.evaluationTab2?.marketValueWords}</span></div>
-            <div className="flex items-end"><span className="w-36 shrink-0">8.0 Forced Value : Rs.</span><span className="w-24 text-right pr-2 border-b border-dotted border-black">{data.evaluationTab2?.forcedSaleValue?.toLocaleString('en-US', { minimumFractionDigits: 2 })}</span><span className="ml-2 uppercase border-b border-dotted border-black flex-grow">{data.evaluationTab2?.forcedSaleValueWords}</span></div>
+          <div className="font-bold space-y-1 mb-0.5 bg-gray-200 p-1.5 border">
+            <div className="flex items-end"><span className="w-36 shrink-0">7.0 Market Value : Rs.</span><span className="w-24 text-right pr-2 border-b border-dotted border-black/15">{data.evaluationTab2?.marketValue?.toLocaleString('en-US', { minimumFractionDigits: 2 })}</span><span className="ml-2 uppercase border-b border-dotted border-black/15 flex-grow">{data.evaluationTab2?.marketValueWords}</span></div>
+            <div className="flex items-end"><span className="w-36 shrink-0">8.0 Forced Value : Rs.</span><span className="w-24 text-right pr-2 border-b border-dotted border-black/15">{data.evaluationTab2?.forcedSaleValue?.toLocaleString('en-US', { minimumFractionDigits: 2 })}</span><span className="ml-2 uppercase border-b border-dotted border-black/15 flex-grow">{data.evaluationTab2?.forcedSaleValueWords}</span></div>
           </div>
-          <p className="text-center italic mb-4 text-[9px]">(The above prices inclusive of VAT)</p>
+          <p className="text-center italic mb-2 text-[10px]">(The above prices inclusive of VAT)</p>
 
           <h5 className="font-bold">9.0 Declaration of valuer</h5>
-          <p className="pl-3 mb-5 leading-tight">I hereby confirm that the information stated is correct as per inspections made by me and to the best of my knowledge. I also have given the above valuation after considering all relevant factors, which affect the value of the vehicle to the best of my expertise knowledge.</p>
+          <p className="pl-2 mb-3 leading-tight">I hereby confirm that the information stated is correct as per inspections made by me and to the best of my knowledge. I also have given the above valuation after considering all relevant factors, which affect the value of the vehicle to the best of my expertise knowledge.</p>
 
           {/* Valuer Signature Area - Cleaned up to leave space for physical rubber seal and signature */}
-          <div className="flex justify-between items-end px-6 font-bold text-center mt-8">
+          <div className="flex justify-between items-end px-6 font-bold text-center mt-6">
             <div className="w-40 border-t border-black pt-1">Signature of the Valuer</div>
 
             <div className="w-32">
