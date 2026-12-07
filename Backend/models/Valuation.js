@@ -70,8 +70,11 @@ const valuationSchema = new mongoose.Schema({
       parkingBrakes: { type: String, default: 'Fair' }
     },
     steering: {
-      type: { type: String, default: 'Power' },
-      condition: { type: String, default: 'Good' }
+      steeringType: { type: String, default: 'Power' },
+      steeringCondition: { type: String, default: 'Good' },
+      // Legacy fallback fields
+      type: { type: String, default: '' },
+      condition: { type: String, default: '' }
     },
     chassisCondition: { type: String, default: 'Good' },
     bodyCondition: { type: String, default: 'Good' },
@@ -96,10 +99,22 @@ const valuationSchema = new mongoose.Schema({
       meters: { type: String, default: 'Functioning' },
       alternator: { type: String, default: 'Functioning' }
     },
+    majorRepairs: {
+      neededWithinYear: { type: String, default: '' },
+      bodyPartReplaced: { type: String, default: '' },
+      accident: { type: String, default: '' },
+      writeOffByInsurance: { type: String, default: '' },
+      comments: { type: String, default: '' }
+    },
+    environmentCompliance: {
+      status: { type: String, default: '' },
+      comments: { type: String, default: '' }
+    },
     options: {
-      powerShutters: { type: String, default: '-' },
+      powerShutter: { type: String, default: '-' },
       powerMirrors: { type: String, default: '-' },
-      airConditioner: { type: String, default: '-' }
+      airConditioner: { type: String, default: '-' },
+      specialFeatures: { type: String, default: '' }
     }
   },
 
@@ -112,15 +127,16 @@ const valuationSchema = new mongoose.Schema({
     },
     majorRepairs: {
       neededWithinYear: { type: String, default: '-' },
-      bodyPartsReplaced: { type: String, default: '-' },
-      accidents: { type: String, default: '-' },
-      writeOffByInsurers: { type: String, default: '-' },
+      bodyPartReplaced: { type: String, default: '-' },
+      accident: { type: String, default: '-' },
+      writeOffByInsurance: { type: String, default: '-' },
       comments: { type: String, default: '-' }
     },
     maintenance: {
       mechanical: { type: String, default: 'Fair' },
       body: { type: String, default: 'Fair' },
-      internalTrim: { type: String, default: 'Viny' }
+      internalTrimType: { type: String, default: '' },
+      internalTrim: { type: String, default: 'Vinyl' }
     },
     availabilityOfSpares: {
       bodyParts: { type: String, default: 'Available' },
