@@ -1,6 +1,7 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './Layout';
+import ProtectedRoute from './components/ProtectedRoute';
 import Dashboard from './Pages/Dashboard';
 import JobDetails from './Pages/JobDetails';
 import Login from './Login';
@@ -20,11 +21,17 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* Public Route - No Sidebar */}
+        {/* Public Route - Login at "/" */}
         <Route path="/" element={<Login />} />
 
-        {/* Protected Routes - Wrapped in Sidebar Layout */}
-        <Route element={<Layout />}>
+        {/* Protected Routes - All nested routes require authentication */}
+        <Route
+          element={
+            <ProtectedRoute>
+              <Layout />
+            </ProtectedRoute>
+          }
+        >
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/job-cards" element={<JobCardsList />} />
           <Route path="/job-cards/workspace" element={<JobCardWorkspace />} />
@@ -46,6 +53,9 @@ function App() {
           <Route path="/quotations/workspace/:id" element={<QuotationWorkspace />} />
           <Route path="/quotations/print/:id" element={<QuotationPrintView />} />
         </Route>
+
+        {/* Catch-all: redirect unknown paths to Login */}
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   );

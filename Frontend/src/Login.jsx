@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { Lock, User, AlertCircle, Eye, EyeOff, ShieldCheck } from 'lucide-react';
 import API from './api';
 import dkLogo from './assets/dk-logo.webp';
@@ -12,12 +12,27 @@ const Login = () => {
   const [isLoading, setIsLoading] = useState(false);
 
   const navigate = useNavigate();
+  const location = useLocation();
+  const from = location.state?.from?.pathname;
+
+  // Redirect already authenticated users away from Login screen
+  useEffect(() => {
+    const token = localStorage.getItem('token');
+    if (token) {
+      try {
+        const storedUser = JSON.parse(localStorage.getItem('user') || '{}');
+        const defaultRoute = storedUser?.role === 'Mechanic' ? '/job-cards' : '/dashboard';
+        navigate(from || defaultRoute, { replace: true });
+      } catch {
+        navigate('/dashboard', { replace: true });
+      }
+    }
+  }, [navigate, from]);
 
   const handleLogin = async (e) => {
     e.preventDefault();
     setError(null);
 
-    // Trim and lower-case to prevent mobile keyboard auto-capitalization bugs
     const cleanUsername = username.trim().toLowerCase();
     if (!cleanUsername || !password) {
       setError('Please enter both username and password.');
@@ -27,7 +42,6 @@ const Login = () => {
     setIsLoading(true);
 
     try {
-      // Uses the centralized API client connected to Render
       const response = await API.post('/api/auth/login', {
         username: cleanUsername,
         password
@@ -35,15 +49,14 @@ const Login = () => {
 
       const { token, user } = response.data;
 
-      // Store JWT and sanitized user metadata
       localStorage.setItem('token', token);
       localStorage.setItem('user', JSON.stringify(user));
 
-      // Role-based redirection (Owner/Admin -> Dashboard, Mechanic -> Job Cards)
+      // Respect original URL if redirected from a protected page, otherwise use role default
       if (user?.role === 'Mechanic') {
-        navigate('/job-cards');
+        navigate(from && from !== '/' ? from : '/job-cards', { replace: true });
       } else {
-        navigate('/dashboard');
+        navigate(from && from !== '/' ? from : '/dashboard', { replace: true });
       }
     } catch (err) {
       setError(
