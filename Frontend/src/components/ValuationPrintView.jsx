@@ -166,12 +166,12 @@ const ValuationPrintView = ({ data }) => {
             <div className="flex gap-3">
               <div className="w-1/2 h-[64mm] border-[1.5px] border-gray-300 bg-white overflow-hidden">
                 {data.photos?.vehiclePhotos?.[0] ? (
-                  <img src={data.photos.vehiclePhotos[0]} className="w-full h-full object-cover" alt="Vehicle Front" />
+                  <img src={data.photos.vehiclePhotos[0]} className="w-full h-full object-fill" alt="Vehicle Front" />
                 ) : null}
               </div>
               <div className="w-1/2 h-[64mm] border-[1.5px] border-gray-300 bg-white overflow-hidden">
                 {data.photos?.vehiclePhotos?.[1] ? (
-                  <img src={data.photos.vehiclePhotos[1]} className="w-full h-full object-cover" alt="Vehicle Rear" />
+                  <img src={data.photos.vehiclePhotos[1]} className="w-full h-full object-fill" alt="Vehicle Rear" />
                 ) : null}
               </div>
             </div>
