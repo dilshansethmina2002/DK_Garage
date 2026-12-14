@@ -180,24 +180,39 @@ const ValuationPrintView = ({ data }) => {
           </div>
 
           <div className="mt-0 pt-0 pb-0">
-            <div className="flex gap-3 mb-1.5">
-              <div className="w-1/2">
-                <p className="text-[11px] font-bold mb-0.5">Chassis No</p>
-                <div className="w-full h-[12mm] border-[1.5px] border-gray-300 bg-white overflow-hidden">
-                  {data.photos?.chassisNoPhoto ? (
-                    <img src={data.photos.chassisNoPhoto} className="w-full h-full object-cover" alt="Chassis No" />
-                  ) : null}
-                </div>
-              </div>
-              <div className="w-1/2">
-                <p className="text-[11px] font-bold mb-0.5">Engine No</p>
-                <div className="w-full h-[12mm] border-[1.5px] border-gray-300 bg-white overflow-hidden">
-                  {data.photos?.engineNoPhoto ? (
-                    <img src={data.photos.engineNoPhoto} className="w-full h-full object-cover" alt="Engine No" />
-                  ) : null}
-                </div>
-              </div>
-            </div>
+  <div className="flex gap-3 mb-1.5">
+    <div className="w-1/2">
+      <p className="text-[11px] font-bold mb-0.5">Chassis No</p>
+      <div className="w-full h-[12mm] border-[1.5px] border-gray-300 bg-white overflow-hidden">
+        {data.photos?.chassisNoPhoto ? (
+          <img src={data.photos.chassisNoPhoto} className="w-full h-full object-fill" alt="Chassis No" />
+        ) : null}
+      </div>
+    </div>
+    <div className="w-1/2">
+      <p className="text-[11px] font-bold mb-0.5">Engine No</p>
+      <div className="w-full h-[12mm] border-[1.5px] border-gray-300 bg-white overflow-hidden">
+        {data.photos?.engineNoPhoto ? (
+          <img src={data.photos.engineNoPhoto} className="w-full h-full object-fill" alt="Engine No" />
+        ) : null}
+      </div>
+    </div>
+  </div>
+
+  <div className="flex gap-3">
+    <div className="w-1/2 h-[64mm] border-[1.5px] border-gray-300 bg-white overflow-hidden">
+      {data.photos?.vehiclePhotos?.[0] ? (
+        <img src={data.photos.vehiclePhotos[0]} className="w-full h-full object-fill" alt="Vehicle Front" />
+      ) : null}
+    </div>
+    <div className="w-1/2 h-[64mm] border-[1.5px] border-gray-300 bg-white overflow-hidden">
+      {data.photos?.vehiclePhotos?.[1] ? (
+        <img src={data.photos.vehiclePhotos[1]} className="w-full h-full object-fill" alt="Vehicle Rear" />
+      ) : null}
+    </div>
+  </div>
+</div>
+
 
             <div className="flex gap-3">
               <div className="w-1/2 h-[64mm] border-[1.5px] border-gray-300 bg-white overflow-hidden">
